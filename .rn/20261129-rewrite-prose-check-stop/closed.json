@@ -33,6 +33,14 @@
       "next": "fixer",
       "entry": "01-fix",
       "closed": "completed"
+    },
+    {
+      "id": "005",
+      "task": "Split the prose sentence of line 5 of home/.chezmoitemplates/CLAUDE.md into short sentences, each with one instruction, and make each pronoun point to one noun.",
+      "kind": "prompt",
+      "next": "fixer",
+      "entry": "01-fix",
+      "closed": "completed"
     }
   ]
 }
