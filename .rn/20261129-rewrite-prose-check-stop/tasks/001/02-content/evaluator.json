@@ -1,0 +1,31 @@
+{
+ "result": "evaluated",
+ "good": [
+  {
+   "condition": "N4",
+   "lines": [
+    "- When a mechanical check, such as a linter, a test, or a type check, stops a change, first work out whether its finding is a real problem. For a real problem, fix the content for its reader or user. For a false positive, fix the settings of the check in the place that the term or the exception belongs to. Don't reword the content or turn the check off only to pass it. When a prose check, such as Vale, stops a sentence, even on what looks like a false positive, rethink the sentence or its paragraph for its reader and write it anew, keeping each fact, because a writer can always say a sentence another way, while a change of settings weakens the check for everyone. Change the settings of a prose check only to add a proper name that you can't say another way, such as `rn` or `Windows Terminal`, to its vocabulary. When you can't fix the settings, ask the user."
+   ]
+  },
+  {
+   "condition": "N5",
+   "lines": [
+    "The user gives the draft purpose and intent, and makes the decisions. You achieve the purpose.",
+    "- When a mechanical check, such as a linter, a test, or a type check, stops a change, first work out whether its finding is a real problem. For a real problem, fix the content for its reader or user. For a false positive, fix the settings of the check in the place that the term or the exception belongs to. Don't reword the content or turn the check off only to pass it. When a prose check, such as Vale, stops a sentence, even on what looks like a false positive, rethink the sentence or its paragraph for its reader and write it anew, keeping each fact, because a writer can always say a sentence another way, while a change of settings weakens the check for everyone. Change the settings of a prose check only to add a proper name that you can't say another way, such as `rn` or `Windows Terminal`, to its vocabulary. When you can't fix the settings, ask the user."
+   ]
+  },
+  {
+   "condition": "N7",
+   "lines": [
+    "- When a mechanical check, such as a linter, a test, or a type check, stops a change, first work out whether its finding is a real problem. For a real problem, fix the content for its reader or user. For a false positive, fix the settings of the check in the place that the term or the exception belongs to. Don't reword the content or turn the check off only to pass it. When a prose check, such as Vale, stops a sentence, even on what looks like a false positive, rethink the sentence or its paragraph for its reader and write it anew, keeping each fact, because a writer can always say a sentence another way, while a change of settings weakens the check for everyone. Change the settings of a prose check only to add a proper name that you can't say another way, such as `rn` or `Windows Terminal`, to its vocabulary. When you can't fix the settings, ask the user."
+   ]
+  },
+  {
+   "condition": "N8",
+   "lines": [
+    "- When a mechanical check, such as a linter, a test, or a type check, stops a change, first work out whether its finding is a real problem. For a real problem, fix the content for its reader or user. For a false positive, fix the settings of the check in the place that the term or the exception belongs to. Don't reword the content or turn the check off only to pass it. When a prose check, such as Vale, stops a sentence, even on what looks like a false positive, rethink the sentence or its paragraph for its reader and write it anew, keeping each fact, because a writer can always say a sentence another way, while a change of settings weakens the check for everyone. Change the settings of a prose check only to add a proper name that you can't say another way, such as `rn` or `Windows Terminal`, to its vocabulary. When you can't fix the settings, ask the user."
+   ]
+  }
+ ],
+ "more": []
+}

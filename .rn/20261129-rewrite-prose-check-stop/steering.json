@@ -6,7 +6,7 @@
         "opportunity": "Claude treats a sentence that a prose check stops as a matter of settings, swaps words only to pass, and never rethinks the sentence for its reader.",
         "solutions": [
           {
-            "solution": "The general rule on mechanical checks in home/.chezmoitemplates/CLAUDE.md says that when a prose check stops a sentence, Claude rethinks the sentence or its paragraph for its reader and writes it anew, keeping each fact, and changes the check's settings only to add a word of the product's own, such as `rn`, to its vocabulary.",
+            "solution": "The general rule on mechanical checks in home/.chezmoitemplates/CLAUDE.md says that when a prose check stops a sentence, Claude rethinks the sentence or its paragraph for its reader and writes it anew, keeping each fact, and changes the check's settings only to add a proper name that can't be said another way, such as `rn` or `Windows Terminal`, to its vocabulary.",
             "target": true,
             "assumptions": [
               "Read in the pull request's diff, the rewritten rule tells Claude to rewrite a sentence that a prose check stops, not to change the check's settings or swap words to pass it.",
@@ -18,19 +18,14 @@
       }
     ]
   },
-  "tasks": [
-    {
-      "id": "001",
-      "task": "Rewrite line 5 of home/.chezmoitemplates/CLAUDE.md so that the same rule on mechanical checks also covers a prose check, as GitHub Issue #102 proposes.",
-      "kind": "prompt",
-      "refactor": "refactor-doc"
-    }
-  ],
+  "tasks": [],
   "decisions": [
     "The conversation is in Japanese; what stays in the repository is in English, in the Google developer documentation style.",
     "The work resolves GitHub Issue #102.",
     "The change rewrites the existing rule on mechanical checks, line 5 of home/.chezmoitemplates/CLAUDE.md, to cover a prose check, rather than adding a separate line or a repository rule, as the general instructions reach every repository and stay short.",
-    "A prose check's settings change only to add a word of the product's own, such as the name `rn`, to the check's vocabulary.",
+    "A prose check's settings change only to add a proper name that can't be said another way to the check's vocabulary, whether the product's own, such as `rn`, or another maker's, such as `Windows Terminal`, as the rule's reason is that a writer can always say a sentence another way, and a name can't be.",
+    "Round 1 put \"Don't reword the content or turn the check off only to pass it\" after the prose sentences, where it reads as if it forbids the rewrite that the prose rule asks for; each sentence of the line has to sit where it reads true for the case it's about.",
+    "The line is already the longest in the file; it says the prose case in as few words as keep each fact and the reason.",
     "The user checks the result by reading the rule in the pull request's diff."
   ],
   "rn": "0.13.0"
