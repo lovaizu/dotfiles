@@ -9,6 +9,14 @@
       "next": "refactorer",
       "entry": "03-refactor",
       "closed": "completed"
+    },
+    {
+      "id": "002",
+      "task": "Mend line 5 of home/.chezmoitemplates/CLAUDE.md so that it reads as one rule with a clear exception for a prose check.",
+      "kind": "prompt",
+      "next": "fixer",
+      "entry": "01-fix",
+      "closed": "completed"
     }
   ]
 }

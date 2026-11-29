@@ -27,7 +27,8 @@
     "A prose check's settings change only to add a proper name that can't be said another way to the check's vocabulary, whether the product's own, such as `rn`, or another maker's, such as `Windows Terminal`, as the rule's reason is that a writer can always say a sentence another way, and a name can't be.",
     "Round 1 put \"Don't reword the content or turn the check off only to pass it\" after the prose sentences, where it reads as if it forbids the rewrite that the prose rule asks for; each sentence of the line has to sit where it reads true for the case it's about.",
     "The line is already the longest in the file; it says the prose case in as few words as keep each fact and the reason.",
-    "The user checks the result by reading the rule in the pull request's diff."
+    "The user checks the result by reading the rule in the pull request's diff.",
+    "The inspection found that line 5 does not read as one rule with a clear exception: its general sentences on a false positive name no exception for a prose check, the line does not say whether \"ask the user\" covers a prose check, and it is far the longest line of the file; this goes to a fixer."
   ],
   "rn": "0.13.0"
 }
