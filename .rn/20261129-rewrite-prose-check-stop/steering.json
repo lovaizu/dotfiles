@@ -12,7 +12,8 @@
               "Read in the pull request's diff, the rewritten rule tells Claude to rewrite a sentence that a prose check stops, not to change the check's settings or swap words to pass it.",
               "The rule still tells Claude how to handle a false positive of a check that isn't on prose, such as a linter, a test, or a type check.",
               "The rule stays as short as a line of the general instructions should be."
-            ]
+            ],
+            "stage": "trying"
           }
         ]
       }
