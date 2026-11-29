@@ -25,6 +25,14 @@
       "next": "fixer",
       "entry": "01-fix",
       "closed": "completed"
+    },
+    {
+      "id": "004",
+      "task": "Mend the prose part of line 5 of home/.chezmoitemplates/CLAUDE.md so that it holds again each fact that Issue #102 and the solution name.",
+      "kind": "prompt",
+      "next": "fixer",
+      "entry": "01-fix",
+      "closed": "completed"
     }
   ]
 }

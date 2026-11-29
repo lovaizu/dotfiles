@@ -29,7 +29,8 @@
     "The line is already the longest in the file; it says the prose case in as few words as keep each fact and the reason.",
     "The user checks the result by reading the rule in the pull request's diff.",
     "The inspection found that line 5 does not read as one rule with a clear exception: its general sentences on a false positive name no exception for a prose check, the line does not say whether \"ask the user\" covers a prose check, and it is far the longest line of the file; this goes to a fixer.",
-    "The second inspection found that the line 5 mended by task 002 changed the old sentence to ask the user when you can not fix the settings into one that reads as part of the prose case only, and that the line is still 806 characters; this goes to a fixer."
+    "The second inspection found that the line 5 mended by task 002 changed the old sentence to ask the user when you can not fix the settings into one that reads as part of the prose case only, and that the line is still 806 characters; this goes to a fixer.",
+    "The third inspection found that task 003 dropped from the prose part of line 5 that the rewrite holds even for an apparent false positive, that it rethinks the sentence or its paragraph, and that word swaps to clear a rule are out; each is a fact the solution names, so it comes back even though the line grows."
   ],
   "rn": "0.13.0"
 }
