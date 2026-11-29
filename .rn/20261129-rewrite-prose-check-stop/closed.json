@@ -17,6 +17,14 @@
       "next": "fixer",
       "entry": "01-fix",
       "closed": "completed"
+    },
+    {
+      "id": "003",
+      "task": "Mend line 5 of home/.chezmoitemplates/CLAUDE.md so that asking the user covers each kind of check, and the line holds its facts in fewer words.",
+      "kind": "prompt",
+      "next": "fixer",
+      "entry": "01-fix",
+      "closed": "completed"
     }
   ]
 }
