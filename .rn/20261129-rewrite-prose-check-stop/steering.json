@@ -1,0 +1,37 @@
+{
+  "ost": {
+    "outcome": "When a prose check such as Vale stops a sentence, Claude rewrites the sentence for its reader instead of swapping words or changing the check's settings, so that the text reads better and the check stays whole for everyone.",
+    "opportunities": [
+      {
+        "opportunity": "Claude treats a sentence that a prose check stops as a matter of settings, swaps words only to pass, and never rethinks the sentence for its reader.",
+        "solutions": [
+          {
+            "solution": "The general rule on mechanical checks in home/.chezmoitemplates/CLAUDE.md says that when a prose check stops a sentence, Claude rethinks the sentence or its paragraph for its reader and writes it anew, keeping each fact, and changes the check's settings only to add a word of the product's own, such as `rn`, to its vocabulary.",
+            "target": true,
+            "assumptions": [
+              "Read in the pull request's diff, the rewritten rule tells Claude to rewrite a sentence that a prose check stops, not to change the check's settings or swap words to pass it.",
+              "The rule still tells Claude how to handle a false positive of a check that isn't on prose, such as a linter, a test, or a type check.",
+              "The rule stays as short as a line of the general instructions should be."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "001",
+      "task": "Rewrite line 5 of home/.chezmoitemplates/CLAUDE.md so that the same rule on mechanical checks also covers a prose check, as GitHub Issue #102 proposes.",
+      "kind": "prompt",
+      "refactor": "refactor-doc"
+    }
+  ],
+  "decisions": [
+    "The conversation is in Japanese; what stays in the repository is in English, in the Google developer documentation style.",
+    "The work resolves GitHub Issue #102.",
+    "The change rewrites the existing rule on mechanical checks, line 5 of home/.chezmoitemplates/CLAUDE.md, to cover a prose check, rather than adding a separate line or a repository rule, as the general instructions reach every repository and stay short.",
+    "A prose check's settings change only to add a word of the product's own, such as the name `rn`, to the check's vocabulary.",
+    "The user checks the result by reading the rule in the pull request's diff."
+  ],
+  "rn": "0.13.0"
+}
