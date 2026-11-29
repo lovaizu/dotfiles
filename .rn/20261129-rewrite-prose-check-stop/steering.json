@@ -13,7 +13,7 @@
               "The rule still tells Claude how to handle a false positive of a check that isn't on prose, such as a linter, a test, or a type check.",
               "The rule stays as short as a line of the general instructions should be."
             ],
-            "stage": "enough"
+            "stage": "inspected"
           }
         ]
       }
@@ -31,7 +31,9 @@
     "The inspection found that line 5 does not read as one rule with a clear exception: its general sentences on a false positive name no exception for a prose check, the line does not say whether \"ask the user\" covers a prose check, and it is far the longest line of the file; this goes to a fixer.",
     "The second inspection found that the line 5 mended by task 002 changed the old sentence to ask the user when you can not fix the settings into one that reads as part of the prose case only, and that the line is still 806 characters; this goes to a fixer.",
     "The third inspection found that task 003 dropped from the prose part of line 5 that the rewrite holds even for an apparent false positive, that it rethinks the sentence or its paragraph, and that word swaps to clear a rule are out; each is a fact the solution names, so it comes back even though the line grows.",
-    "The fourth inspection found the prose part of line 5 to be one sentence of 78 words whose colon joins the reason to three instructions, with an it that can mean the sentence or the check; this goes to a fixer, which keeps every fact."
+    "The fourth inspection found the prose part of line 5 to be one sentence of 78 words whose colon joins the reason to three instructions, with an it that can mean the sentence or the check; this goes to a fixer, which keeps every fact.",
+    "The fourth inspection found that the prose sentences repeat what the english job of lovaizu/repofiles prints on a Vale finding; they stay, as the general instructions reach repositories without that job, and in #102 Claude went to the settings although the job printed it.",
+    "The work notes in .rn/ leave the branch in its last commit before the merge, as PR #94 did, so that main holds no .rn/ folder."
   ],
   "rn": "0.13.0"
 }
