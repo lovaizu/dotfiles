@@ -1,0 +1,32 @@
+onboarding = false
+[ui.toast]
+delivery = "terminal"
+
+[ui]
+show_agent_labels_on_pane_borders = true
+agent_panel_sort = "priority"
+
+[theme]
+name = "gruvbox"
+auto_switch = true
+dark_name = "gruvbox"
+light_name = "gruvbox-light"
+
+[theme.custom.dark]
+active_row_bg = "#504945"
+
+[theme.custom.light]
+active_row_bg = "#d5c4a1"
+
+[keys]
+prefix = "ctrl+t"
+previous_workspace = "prefix+["
+next_workspace     = "prefix+]"
+next_agent = "prefix+u"
+copy_mode = "prefix+y"
+{{- /* sbx sets WORKSPACE_DIR to the group directory that sb mounts, at the same absolute path as on the host. The default ~/.herdr/worktrees is inside the sandbox alone, so a new sandbox loses its worktrees, and the host prunes their entries from .git/worktrees. The checkouts go beside the repositories, not inside one, so no repository needs a .gitignore entry for them. */}}
+{{- with env "WORKSPACE_DIR" }}
+
+[worktrees]
+directory = {{ joinPath . ".worktrees" | quote }}
+{{- end }}
