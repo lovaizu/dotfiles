@@ -11,21 +11,14 @@
             "assumptions": [
               "Asked to start work on an open Issue, Claude Code runs `herdr worktree create --branch <issue number>-<slug>`.",
               "Asked to make a small fix found during other work, Claude Code makes it in a new worktree whose branch is the slug alone, and opens a pull request with no Issue."
-            ]
+            ],
+            "stage": "trying"
           }
         ]
       }
     ]
   },
-  "tasks": [
-    {
-      "id": "001",
-      "task": "Bring the rules for branch names and small fixes in `home/.chezmoitemplates/CLAUDE.md` and `.claude/rules/pr.md`, as PR #106 wrote them, to the prompt best practice.",
-      "kind": "prompt",
-      "entry": "01-content",
-      "next": "evaluator"
-    }
-  ],
+  "tasks": [],
   "decisions": [
     "The user talks in Japanese; the deliverables are written in English.",
     "The work goes on in PR #106, on the branch `worktree-names`.",
