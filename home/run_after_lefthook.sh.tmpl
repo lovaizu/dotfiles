@@ -1,0 +1,21 @@
+#!/bin/bash
+# Turns on the git hooks of lefthook.yml in this clone, so that the checks
+# of lovaizu/repofiles run before each commit. lefthook writes the hooks into
+# the clone's .git/hooks, which worktrees of the clone share.
+set -euo pipefail
+{{ template "warn.sh" . }}
+clone={{ .chezmoi.workingTree | quote }}
+
+# A hook that an older lefthook install made skips the checks with no error
+# once lefthook is gone from the PATH, so each apply makes the hooks again.
+if ! command -v mise &>/dev/null; then
+  warn "mise isn't installed, so the git hooks of $clone weren't turned on." \
+    "Fix: run ./setup.sh of this clone, which installs mise."
+  exit 1
+fi
+if ! (cd "$clone" && mise exec lefthook -- lefthook install); then
+  warn "lefthook didn't turn on the git hooks of $clone." \
+    "lefthook said why in the preceding output." \
+    "Fix: once that reason no longer applies, re-run chezmoi apply."
+  exit 1
+fi
