@@ -21,7 +21,9 @@
     {
       "id": "001",
       "task": "Bring the rules for branch names and small fixes in `home/.chezmoitemplates/CLAUDE.md` and `.claude/rules/pr.md`, as PR #106 wrote them, to the prompt best practice.",
-      "kind": "prompt"
+      "kind": "prompt",
+      "entry": "01-content",
+      "next": "evaluator"
     }
   ],
   "decisions": [
