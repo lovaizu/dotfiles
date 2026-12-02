@@ -1,10 +1,8 @@
 #!/bin/sh
 
-# -e: exit on error
-# -u: exit on unset variables
 set -eu
 
-# The directory of this script, found in a way that any sh supports:
+# A way that any sh supports:
 # https://stackoverflow.com/a/29834779/12156188
 script_dir="$(cd -P -- "$(dirname -- "$(command -v -- "$0")")" && pwd -P)"
 

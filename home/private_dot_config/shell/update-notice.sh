@@ -1,7 +1,5 @@
-# Sourced from ~/.zshrc or ~/.bashrc by a line that chezmoi adds there, and
-# from the startup command of sbx/spec.yaml, so both use this one path. The
-# startup command writes the notice when it can't update the dotfiles, and
-# deletes it when an update succeeds. Until then, each new shell prints it.
+# The startup command of sbx/spec.yaml sources this file too, so that it
+# writes the notice at the path that each new shell prints.
 dotfiles_update_notice="$HOME/.local/state/dotfiles/update-failed"
 case $- in
 *i*)

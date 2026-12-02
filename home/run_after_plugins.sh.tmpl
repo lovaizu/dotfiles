@@ -1,10 +1,8 @@
 #!/bin/bash
-# Installs the personal plugins of Claude Code: every plugin that
-# .claude-plugin/marketplace.json lists, from the marketplace of this
-# repository. Each entry pins the commit that Claude Code read in full
-# before the install, as lovaizu/dotfiles#57 asks. Only the source of a
-# plugin in a marketplace can pin a commit: `marketplace add` takes a branch
-# or a tag, which the author can move. To add a plugin, add its entry there.
+# Each plugin of .claude-plugin/marketplace.json pins the commit that Claude
+# Code read in full before the install, as lovaizu/dotfiles#57 asks. Only the
+# source of a plugin in a marketplace can pin a commit: `marketplace add`
+# takes a branch or a tag, which the author can move.
 #
 # The script installs the plugins with `claude plugin` commands, not in
 # settings.json. Claude Code writes enabledPlugins back into the live file

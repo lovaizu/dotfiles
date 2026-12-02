@@ -1,9 +1,7 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
-# Installs on a Mac what mise can't: sbx, from the tap that Docker signs, and
-# the HackGen font. mise installs the command-line tools on every OS, in
-# run_onchange_before_install-mise-tools.sh.tmpl. Re-runs only when this
-# list changes, or after a run that failed.
+# brew installs what mise can't: sbx, from the tap that Docker signs, and
+# the HackGen font.
 set -euo pipefail
 {{ template "warn.sh" . }}
 if ! command -v brew &>/dev/null; then

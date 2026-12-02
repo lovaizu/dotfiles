@@ -1,8 +1,6 @@
 #!/bin/bash
-# Installs each tool of the global config of mise at the version and
-# sha256 that its mise.lock keeps. It runs before chezmoi places the
-# files, so mise reads the config from this clone. chezmoi runs it again when
-# one of these sums changes, or after a run that failed:
+# Runs before chezmoi places the files, so mise reads the config from this
+# clone. chezmoi runs it again when one of these sums changes:
 # {{ include "private_dot_config/mise/config.toml" | sha256sum }}
 # {{ include "private_dot_config/mise/mise.lock" | sha256sum }}
 set -euo pipefail

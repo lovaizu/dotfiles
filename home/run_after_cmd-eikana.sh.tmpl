@@ -6,8 +6,7 @@ CMD_EIKANA_TAP="dominion525/tap"
 CMD_EIKANA_CASK="$CMD_EIKANA_TAP/cmd-eikana"
 CMD_EIKANA_BUNDLE_ID="io.github.dominion525.cmd-eikana"
 
-# Prints the process ID of every process holding an enabled Quartz event
-# tap, one per line. CGEventTapInformation is 48 bytes, or 12 uint32s.
+# CGEventTapInformation is 48 bytes, or 12 uint32s.
 # tappingProcess is the seventh uint32, and the enabled bool is the low byte
 # of the ninth. A measurement on arm64 and macOS 26 gave these offsets.
 event_tap_owners() {

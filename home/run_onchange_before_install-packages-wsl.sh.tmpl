@@ -1,9 +1,7 @@
 {{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 #!/bin/bash
-# Runs on Windows Subsystem for Linux (WSL) alone, before chezmoi places the
-# files, so the steps after them find sbx. Re-runs only when this script
-# changes, or after a run that failed. mise installs the other tools, in
-# run_onchange_before_install-mise-tools.sh.tmpl.
+# Runs before chezmoi places the files, so that the steps after them find
+# sbx.
 set -euo pipefail
 {{ template "warn.sh" . }}
 failed=""

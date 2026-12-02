@@ -1,13 +1,9 @@
 #!/bin/sh
-# Opens herdr inside the Docker Sandbox of the ~/work group this directory
-# belongs to, creating the sandbox on first use.
-#
 # Usage: [SB_KIT_REF=<branch>] sb [sbx run flags...]
-# The flags, such as --memory 16g or --cpus 4, go to sbx run when sb
-# creates the sandbox. SB_KIT_REF picks the branch of lovaizu/dotfiles that
-# the kit comes from, main by default, so that a pull request that changes
-# the kit can be checked. A sandbox keeps the settings it was created with,
-# so sb stops when it gets either for a sandbox that already exists.
+# SB_KIT_REF takes the kit from another branch of lovaizu/dotfiles, so that
+# a pull request that changes the kit can be checked. A sandbox keeps the
+# settings it was created with, so sb stops when it gets SB_KIT_REF or flags
+# for a sandbox that already exists.
 set -eu
 
 # The kit comes from GitHub, as the dotfiles that its install command clones
@@ -21,8 +17,7 @@ kit_ref="${SB_KIT_REF:-}"
 # published claude kit always starts claude, and a mixin can't change that.
 workload=docker.io/sbx/shell:latest
 claude=docker.io/sbx/claude-mixin:latest
-# What the sandbox starts, in place of the workload's own shell. herdr opens
-# its panes in the shell that the environment names, and sbx leaves that
+# herdr opens its panes in the shell that the environment names, and sbx leaves that
 # name empty. mise puts herdr outside the PATH that sbx starts with, so
 # mise.sh adds it, as it does for the shells. $HOME is the one inside the
 # sandbox, so the host's shell must not expand it.
