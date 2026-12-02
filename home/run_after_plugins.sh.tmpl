@@ -1,16 +1,10 @@
 #!/bin/bash
-# Installs the personal plugins of Claude Code, in two ways.
-#
-# A plugin from another author comes from .claude-plugin/marketplace.json,
-# the marketplace of this repository. Each entry pins the commit that Claude
-# Code read in full before the install, as lovaizu/dotfiles#57 asks. Only
-# the source of a plugin in a marketplace can pin a commit: `marketplace add`
-# takes a branch or a tag, which the author can move. To add such a plugin,
-# add its entry there.
-#
-# A plugin of the user's own comes from its marketplace on GitHub, at its
-# newest release, as #57 covers only another author. To add such a plugin,
-# add it to own_plugins, and its marketplace to own_marketplaces.
+# Installs the personal plugins of Claude Code: every plugin that
+# .claude-plugin/marketplace.json lists, from the marketplace of this
+# repository. Each entry pins the commit that Claude Code read in full
+# before the install, as lovaizu/dotfiles#57 asks. Only the source of a
+# plugin in a marketplace can pin a commit: `marketplace add` takes a branch
+# or a tag, which the author can move. To add a plugin, add its entry there.
 #
 # The script installs the plugins with `claude plugin` commands, not in
 # settings.json. Claude Code writes enabledPlugins back into the live file
@@ -25,11 +19,11 @@ marketplace=dotfiles
 # its own.
 old_marketplaces=(natural-japanese)
 # Plugins that are no longer used. writ and turn of lovaizu/ccpm went away
-# in the rebuild of lovaizu/ccpm#54. The skill of natural-japanese held a
-# standard for Japanese other than the one that textlint applies in
-# lovaizu/repofiles.
+# in lovaizu/ccpm#54. The skill of natural-japanese held a standard for
+# Japanese other than the one that textlint applies in lovaizu/repofiles.
 old_plugins=("writ@ccpm" "turn@ccpm" "natural-japanese@dotfiles")
-# The marketplaces of the user's own plugins, each as <name>=<owner>/<repo>.
+# #57 asks for a pin only for a plugin from another author, so the user's
+# own plugins follow the newest release of their marketplace on GitHub.
 own_marketplaces=("ccpm=lovaizu/ccpm")
 own_plugins=("rn@ccpm")
 
@@ -109,9 +103,8 @@ for name in $(jq -r '.plugins[].name' "$clone/.claude-plugin/marketplace.json");
   fi
 done
 
-# `claude plugin update` reads the copy of the marketplace on the machine, so
-# the script refreshes each marketplace first. It replaces a marketplace of
-# the same name that reads from another source.
+# `claude plugin update` finds no new release until the marketplace is
+# refreshed.
 for entry in "${own_marketplaces[@]}"; do
   name="${entry%%=*}"
   repo="${entry#*=}"
@@ -140,10 +133,8 @@ for entry in "${own_marketplaces[@]}"; do
   fi
 done
 
-# On a plugin that's there, `install` says so and exits 0, and on a plugin
-# at the newest release, so does `update`. `update` of a plugin that sits
-# inside its marketplace, as rn does, copies it from the refreshed
-# marketplace, so it needs no SSH key.
+# Unlike for a pinned plugin, `update` works here with no SSH key, as it
+# copies a plugin that sits inside its marketplace.
 for plugin_id in "${own_plugins[@]}"; do
   for action in install update; do
     if ! claude plugin "$action" "$plugin_id" -y; then
