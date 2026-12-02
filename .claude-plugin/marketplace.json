@@ -4,5 +4,16 @@
   "owner": {
     "name": "lovaizu"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "rn",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/lovaizu/ccpm.git",
+        "path": "plugins/rn",
+        "sha": "e2c8e72b76faaf12c9be5b6506371e9aa964f80d"
+      },
+      "description": "The plugin rn of lovaizu/ccpm, by the user of these dotfiles, at version 0.14.1."
+    }
+  ]
 }
