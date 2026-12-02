@@ -7,14 +7,10 @@
 # the command instead. The hook stops these commands:
 #
 # - A command that starts a shell with -c, such as `bash -l -c "…"`, and
-#   also runs rm. The rm can be in the script string or out of it. The
-#   prompt says that Claude Code can't check the script.
+#   also runs rm. The prompt says that Claude Code can't check the script.
 # - A command with a ${…} expansion that has a { with no } to match it,
 #   such as ${y:-{\}}, even without rm. The prompt says that Bash might
 #   read the command in a different way from Claude Code.
-#
-# command.jq finds these parts. The hook also reads the script strings
-# inside another script string.
 set -uo pipefail
 here="$(dirname "${BASH_SOURCE[0]}")"
 # A Claude Code started from a desktop app doesn't always have the tools of
@@ -30,7 +26,6 @@ deny() {
 
 input="$(cat)"
 command="$(jq -r '.tool_input.command // empty' <<<"$input")"
-# A command without rm or ${ isn't parsed.
 has_rm "$command" || [[ "$command" == *'${'* ]] || exit 0
 if ! command -v shfmt &>/dev/null; then
   jq -n '{systemMessage: "rm check: shfmt isn'\''t installed, so the hook didn'\''t look for the commands that Claude Code holds for approval. Fix: run ./setup.sh of lovaizu/dotfiles."}'

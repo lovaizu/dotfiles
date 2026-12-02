@@ -1,11 +1,8 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /*
   The rc file is the user's, so this template keeps it as found and only
-  adds three lines, once: one that puts the tools of mise on PATH, one that
-  sources the prompt, and one that prints the notice of a failed update.
-  The prompt needs starship from mise, so its line comes after that of
-  mise. An rc file that has only the prompt line gets the three lines at
-  its end, in that order.
+  adds its lines, once. The prompt needs starship from mise, so its line
+  comes after that of mise.
 */ -}}
 {{- $mise := printf ". %q" (joinPath .chezmoi.homeDir ".config/shell/mise.sh") -}}
 {{- $prompt := printf ". %q" (joinPath .chezmoi.homeDir ".config/shell/prompt.sh") -}}

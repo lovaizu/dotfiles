@@ -7,8 +7,6 @@ set -euo pipefail
 # PC's hostname, so without this script the tabs of different distros read
 # the same.
 
-# Prints the wsl.conf in $1 with hostname = $2 under [network], keeping
-# everything else unchanged.
 wsl_conf_with_hostname() {
   { cat "$1" 2>/dev/null || true; } | awk -v name="$2" '
     /^[[:space:]]*\[/ {

@@ -1,6 +1,3 @@
-# Sourced from ~/.zshrc or ~/.bashrc by a line that chezmoi adds there,
-# after the line that sources mise.sh.
-
 command -v starship >/dev/null 2>&1 || return 0
 
 # The distros of one PC all share its hostname, so on Windows Subsystem for
@@ -9,7 +6,7 @@ command -v starship >/dev/null 2>&1 || return 0
 _prompt_host="${WSL_DISTRO_NAME:-$(uname -n)}"
 _prompt_host="${_prompt_host%%.*}"
 
-# The tab shows the host instead of the prompt. herdr replaces this title
+# herdr replaces this title
 # with its own "<hostname>: <workspace>" title, which is why
 # run_after_wsl-hostname.sh gives each distro its name as hostname too.
 _prompt_title() {

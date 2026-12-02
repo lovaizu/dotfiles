@@ -4,9 +4,6 @@
   template replaces only the part between the two markers and leaves the
   rest as found. Claude Code strips the markers, as HTML comments, before
   the instructions reach Claude.
-  A file from before the markers holds the instructions as they were
-  placed, and gets the markers around them where they stand. Any other
-  file gets the marked part at its end.
 */ -}}
 {{- $start := "<!-- lovaizu/dotfiles start -->" -}}
 {{- $end := "<!-- lovaizu/dotfiles end -->" -}}

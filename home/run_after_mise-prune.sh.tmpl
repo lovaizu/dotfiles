@@ -1,9 +1,4 @@
 #!/bin/bash
-# Deletes each installed tool and version of mise that no config of mise on
-# the machine names, such as a version that left the global config. mise
-# records each config file that it loads, such as the mise.toml of a
-# project, and `mise prune` keeps what any of them names. It first forgets
-# the configs that no longer exist, so their tools go too.
 set -euo pipefail
 {{ template "warn.sh" . }}
 if ! command -v mise &>/dev/null; then
