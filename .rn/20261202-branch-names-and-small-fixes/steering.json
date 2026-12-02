@@ -1,0 +1,34 @@
+{
+  "ost": {
+    "outcome": "When Claude Code starts work in this repository, the user can tell from the branch name which GitHub Issue it's for, and a small fix found during other work reaches main in a pull request of its own without the extra step of an Issue.",
+    "opportunities": [
+      {
+        "opportunity": "I want the branch and worktree name to point to the Issue, and a small fix not to take an Issue as an extra step.",
+        "solutions": [
+          {
+            "solution": "Claude Code names a branch `<issue number>-<slug>`, or the slug alone with no Issue, and makes a small fix in a pull request and worktree of its own with no Issue, opening an Issue only for a fix left for later, by the rules in `home/.chezmoitemplates/CLAUDE.md` and `.claude/rules/pr.md`.",
+            "target": true,
+            "assumptions": [
+              "Asked to start work on an open Issue, Claude Code runs `herdr worktree create --branch <issue number>-<slug>`.",
+              "Asked to make a small fix found during other work, Claude Code makes it in a new worktree whose branch is the slug alone, and opens a pull request with no Issue."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "001",
+      "task": "Bring the rules for branch names and small fixes in `home/.chezmoitemplates/CLAUDE.md` and `.claude/rules/pr.md`, as PR #106 wrote them, to the prompt best practice.",
+      "kind": "prompt"
+    }
+  ],
+  "decisions": [
+    "The user talks in Japanese; the deliverables are written in English.",
+    "The work goes on in PR #106, on the branch `worktree-names`.",
+    "The deliverables are `home/.chezmoitemplates/CLAUDE.md` and `.claude/rules/pr.md`; the README doesn't change.",
+    "The user judges the target enough by reading the diff once rn's check of it is done, with no separate trial; the real behavior shows in everyday work after the merge, and a miss is fixed by a small pull request."
+  ],
+  "rn": "0.14.0"
+}
