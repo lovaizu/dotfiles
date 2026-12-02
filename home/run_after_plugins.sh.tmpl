@@ -19,11 +19,10 @@ marketplace=dotfiles
 # its own.
 old_marketplaces=(natural-japanese)
 # Plugins that are no longer used. writ and turn of lovaizu/ccpm went away
-# in the rebuild of lovaizu/ccpm#54. rn of that marketplace makes way for
-# the rn that marketplace.json pins, so that no machine holds its skills
-# twice. The skill of natural-japanese held a standard for Japanese other
-# than the one that textlint applies in lovaizu/repofiles.
-old_plugins=("rn@ccpm" "writ@ccpm" "turn@ccpm" "natural-japanese@dotfiles")
+# in the rebuild of lovaizu/ccpm#54. The skill of natural-japanese held a
+# standard for Japanese other than the one that textlint applies in
+# lovaizu/repofiles.
+old_plugins=("writ@ccpm" "turn@ccpm" "natural-japanese@dotfiles")
 
 for cmd in claude jq; do
   if ! command -v "$cmd" &>/dev/null; then
