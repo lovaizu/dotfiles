@@ -1,10 +1,16 @@
 #!/bin/bash
-# Installs the personal plugins of Claude Code: every plugin that
-# .claude-plugin/marketplace.json lists, from the marketplace of this
-# repository. Each entry pins the commit that Claude Code read in full
-# before the install, as lovaizu/dotfiles#57 asks. Only the source of a
-# plugin in a marketplace can pin a commit: `marketplace add` takes a branch
-# or a tag, which the author can move. To add a plugin, add its entry there.
+# Installs the personal plugins of Claude Code, in two ways.
+#
+# A plugin from another author comes from .claude-plugin/marketplace.json,
+# the marketplace of this repository. Each entry pins the commit that Claude
+# Code read in full before the install, as lovaizu/dotfiles#57 asks. Only
+# the source of a plugin in a marketplace can pin a commit: `marketplace add`
+# takes a branch or a tag, which the author can move. To add such a plugin,
+# add its entry there.
+#
+# A plugin of the user's own comes from its marketplace on GitHub, at its
+# newest release, as #57 covers only another author. To add such a plugin,
+# add it to own_plugins, and its marketplace to own_marketplaces.
 #
 # The script installs the plugins with `claude plugin` commands, not in
 # settings.json. Claude Code writes enabledPlugins back into the live file
@@ -23,6 +29,9 @@ old_marketplaces=(natural-japanese)
 # standard for Japanese other than the one that textlint applies in
 # lovaizu/repofiles.
 old_plugins=("writ@ccpm" "turn@ccpm" "natural-japanese@dotfiles")
+# The marketplaces of the user's own plugins, each as <name>=<owner>/<repo>.
+own_marketplaces=("ccpm=lovaizu/ccpm")
+own_plugins=("rn@ccpm")
 
 for cmd in claude jq; do
   if ! command -v "$cmd" &>/dev/null; then
@@ -98,4 +107,50 @@ for name in $(jq -r '.plugins[].name' "$clone/.claude-plugin/marketplace.json");
       "Fix: once that reason no longer applies, re-run chezmoi apply."
     exit 1
   fi
+done
+
+# `claude plugin update` reads the copy of the marketplace on the machine, so
+# the script refreshes each marketplace first. It replaces a marketplace of
+# the same name that reads from another source.
+for entry in "${own_marketplaces[@]}"; do
+  name="${entry%%=*}"
+  repo="${entry#*=}"
+  if echo "$marketplaces_now" | jq -e --arg n "$name" --arg r "$repo" \
+    '.[] | select(.name == $n and .repo == $r)' >/dev/null; then
+    if ! claude plugin marketplace update "$name"; then
+      warn "Marketplace $name wasn't refreshed, so its plugins stay at the release on the machine." \
+        "\`claude plugin marketplace update\` said why in the preceding output." \
+        "Fix: once that reason no longer applies, re-run chezmoi apply."
+      exit 1
+    fi
+    continue
+  fi
+  if echo "$marketplaces_now" | jq -e --arg n "$name" '.[] | select(.name == $n)' >/dev/null &&
+    ! claude plugin marketplace remove "$name"; then
+    warn "Marketplace $name wasn't removed, so Claude Code couldn't read it from $repo." \
+      "\`claude plugin marketplace remove\` said why in the preceding output." \
+      "Fix: once that reason no longer applies, re-run chezmoi apply."
+    exit 1
+  fi
+  if ! claude plugin marketplace add "$repo"; then
+    warn "Marketplace $name wasn't added from $repo." \
+      "\`claude plugin marketplace add\` said why in the preceding output." \
+      "Fix: once that reason no longer applies, re-run chezmoi apply."
+    exit 1
+  fi
+done
+
+# On a plugin that's there, `install` says so and exits 0, and on a plugin
+# at the newest release, so does `update`. `update` of a plugin that sits
+# inside its marketplace, as rn does, copies it from the refreshed
+# marketplace, so it needs no SSH key.
+for plugin_id in "${own_plugins[@]}"; do
+  for action in install update; do
+    if ! claude plugin "$action" "$plugin_id" -y; then
+      warn "Plugin $plugin_id wasn't set up by \`claude plugin $action\`." \
+        "\`claude plugin $action\` said why in the preceding output." \
+        "Fix: once that reason no longer applies, re-run chezmoi apply."
+      exit 1
+    fi
+  done
 done
