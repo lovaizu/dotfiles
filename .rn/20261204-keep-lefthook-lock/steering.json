@@ -1,0 +1,34 @@
+{
+  "ost": {
+    "outcome": "When the user runs ./setup.sh, it installs chezmoi with no warning, and the lefthook that runs the checks of the dotfiles has a pinned version and sha256, as the other tools of the dotfiles have.",
+    "opportunities": [
+      {
+        "opportunity": "I want ./setup.sh to start with no warning about lefthook, and the lefthook of the dotfiles to be pinned as the other tools are.",
+        "solutions": [
+          {
+            "solution": "The dotfiles keep `.config/mise/mise.lock`, which the setup.sh of lovaizu/repofiles fills with the lefthook of `.config/mise/conf.d/repofiles.toml`, as repofiles expects each repository to commit that lock.",
+            "target": true,
+            "assumptions": [
+              "./setup.sh installs chezmoi with no `lefthook@2.2.2 is not in the lockfile` warning.",
+              "The lock pins lefthook 2.2.2 with a sha256 for each platform."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "001",
+      "task": "Keep `.config/mise/mise.lock` in the dotfiles, filled with the lefthook of `.config/mise/conf.d/repofiles.toml` by running the setup.sh of lovaizu/repofiles again, as its README says.",
+      "kind": "general"
+    }
+  ],
+  "decisions": [
+    "The user talks in Japanese; the deliverables are written in English.",
+    "The work resolves GitHub Issue #114 on the branch `114-keep-lefthook-lock`, as the Issue proposes.",
+    "The only deliverable is `.config/mise/mise.lock`; the README doesn't change.",
+    "The user checks the target by running ./setup.sh and seeing no lefthook warning."
+  ],
+  "rn": "0.14.2"
+}
