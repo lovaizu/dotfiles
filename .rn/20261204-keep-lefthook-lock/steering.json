@@ -17,15 +17,7 @@
       }
     ]
   },
-  "tasks": [
-    {
-      "id": "001",
-      "task": "Keep `.config/mise/mise.lock` in the dotfiles, filled with the lefthook of `.config/mise/conf.d/repofiles.toml` by running the setup.sh of lovaizu/repofiles again, as its README says.",
-      "kind": "general",
-      "entry": "01-content",
-      "next": "evaluator"
-    }
-  ],
+  "tasks": [],
   "decisions": [
     "The user talks in Japanese; the deliverables are written in English.",
     "The work resolves GitHub Issue #114 on the branch `114-keep-lefthook-lock`, as the Issue proposes.",

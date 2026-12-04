@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "001",
+      "task": "Keep `.config/mise/mise.lock` in the dotfiles, filled with the lefthook of `.config/mise/conf.d/repofiles.toml` by running the setup.sh of lovaizu/repofiles again, as its README says.",
+      "kind": "general",
+      "entry": "01-content",
+      "next": "evaluator",
+      "evaluated": 1,
+      "closed": "completed"
+    }
+  ]
+}
