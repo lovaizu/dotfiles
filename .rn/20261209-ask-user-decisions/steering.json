@@ -23,7 +23,9 @@
     {
       "id": "002",
       "task": "Reshape `home/.chezmoitemplates/CLAUDE.md` into the form of a CLAUDE.md: short bullets grouped under headings, each a state and its reason in one or two sentences, keeping its content.",
-      "kind": "prompt"
+      "kind": "prompt",
+      "entry": "01-content",
+      "next": "evaluator"
     }
   ],
   "decisions": [
