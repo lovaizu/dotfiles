@@ -22,7 +22,9 @@
     {
       "id": "001",
       "task": "Rewrite the whole of `home/.chezmoitemplates/CLAUDE.md` by the prompt best practice, so that each point says its purpose and intent with its reason instead of steps or instructions, keeping each fact it holds.",
-      "kind": "prompt"
+      "kind": "prompt",
+      "entry": "01-content",
+      "next": "evaluator"
     }
   ],
   "decisions": [
