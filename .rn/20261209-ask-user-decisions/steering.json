@@ -19,15 +19,7 @@
       }
     ]
   },
-  "tasks": [
-    {
-      "id": "002",
-      "task": "Reshape `home/.chezmoitemplates/CLAUDE.md` into the form of a CLAUDE.md: short bullets grouped under headings, each a state and its reason in one or two sentences, keeping its content.",
-      "kind": "prompt",
-      "evaluated": 2,
-      "next": "fixer"
-    }
-  ],
+  "tasks": [],
   "decisions": [
     "The user talks in Japanese; the deliverables are written in English, in the Google developer documentation style.",
     "The work resolves GitHub Issue #119 on the branch `119-ask-user-decisions`, and its pull request says `Closes #119`.",
