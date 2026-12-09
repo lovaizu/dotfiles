@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": "001",
+      "task": "Rewrite the whole of `home/.chezmoitemplates/CLAUDE.md` by the prompt best practice, so that each point says its purpose and intent with its reason instead of steps or instructions, keeping each fact it holds.",
+      "kind": "prompt",
+      "evaluated": 2,
+      "next": "weigh",
+      "entry": "02-content",
+      "closed": "canceled"
+    },
+    {
+      "id": "002",
+      "task": "Reshape `home/.chezmoitemplates/CLAUDE.md` into the form of a CLAUDE.md: short bullets grouped under headings, each a state and its reason in one or two sentences, keeping its content.",
+      "kind": "prompt",
+      "evaluated": 2,
+      "next": "fixer",
+      "entry": "03-fix",
+      "closed": "completed"
+    }
+  ]
+}
