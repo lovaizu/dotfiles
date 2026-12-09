@@ -24,9 +24,8 @@
       "id": "002",
       "task": "Reshape `home/.chezmoitemplates/CLAUDE.md` into the form of a CLAUDE.md: short bullets grouped under headings, each a state and its reason in one or two sentences, keeping its content.",
       "kind": "prompt",
-      "evaluated": 1,
-      "next": "evaluator",
-      "entry": "02-content"
+      "evaluated": 2,
+      "next": "fixer"
     }
   ],
   "decisions": [
@@ -47,7 +46,9 @@
     "Task 002 Round 1's finding N3 is not taken: the role sentence stays out, as the user agreed to a CLAUDE.md with no role sentence.",
     "Task 002 Round 1's finding N2 is taken: the old fact that Claude makes no worktree in any other way than `herdr worktree create` comes back, as it was lost in the reshape.",
     "Task 002 Round 1's finding N7 is taken: the bullet that leaves Claude's changes for the one who keeps the commits gives its reason.",
-    "CLAUDE.md stays as short as its content allows, because the README says every conversation reads it, so its value is its shortness, and a line that another line already implies stays out: each bullet that repeats another is merged or cut, and each reason is as short as it can be."
+    "CLAUDE.md stays as short as its content allows, because the README says every conversation reads it, so its value is its shortness, and a line that another line already implies stays out: each bullet that repeats another is merged or cut, and each reason is as short as it can be.",
+    "Task 002 Round 2's finding N3 is not taken again, as the user agreed to no role sentence.",
+    "Task 002 Round 2's findings N5 and N7 are taken and mended by a fixer: the message bullet says that a question asks for one decision at a time, as the old file did, not that each message asks one; and the temp-file bullet keeps the old reason, that the user would have to tell a temp file or backup from the work."
   ],
   "rn": "0.14.2"
 }
