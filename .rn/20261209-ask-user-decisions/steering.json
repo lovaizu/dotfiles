@@ -12,22 +12,14 @@
               "In a real session, Claude asks the user only what their purpose and intent leave open, and decides the means itself, such as the wording, reporting what it changed.",
               "Claude confirms the user's draft purpose and intent before it builds on them, and proposes with its grounds what is the user's to decide.",
               "Each fact that the current CLAUDE.md holds, such as making worktrees with `herdr worktree create` and the branch name shape, still leads Claude to the same behavior."
-            ]
+            ],
+            "stage": "trying"
           }
         ]
       }
     ]
   },
-  "tasks": [
-    {
-      "id": "001",
-      "task": "Rewrite the whole of `home/.chezmoitemplates/CLAUDE.md` by the prompt best practice, so that each point says its purpose and intent with its reason instead of steps or instructions, keeping each fact it holds.",
-      "kind": "prompt",
-      "evaluated": 1,
-      "next": "evaluator",
-      "entry": "02-content"
-    }
-  ],
+  "tasks": [],
   "decisions": [
     "The user talks in Japanese; the deliverables are written in English, in the Google developer documentation style.",
     "The work resolves GitHub Issue #119 on the branch `119-ask-user-decisions`, and its pull request says `Closes #119`.",
@@ -39,7 +31,8 @@
     "The only deliverable is `home/.chezmoitemplates/CLAUDE.md`; the README doesn't change.",
     "The user sees the rewritten CLAUDE.md once made, and checks in a real session that Claude asks only what is theirs to decide.",
     "The Role keeps the confirmation of the user's draft purpose and intent for every request, because the user asked for it in their own words; Round 1's evaluator finding N5 against it is not taken.",
-    "The done check of Step 6 counts only the changes that Claude made in the work, not files that another tool or the user left in the worktree, so that Claude never has to commit or delete a file it didn't make to finish."
+    "The done check of Step 6 counts only the changes that Claude made in the work, not files that another tool or the user left in the worktree, so that Claude never has to commit or delete a file it didn't make to finish.",
+    "Task 001 is done after Round 2: Round 2's evaluator finding N5, that the Role doesn't say how a subagent hands back what is the user's, is not taken, as no word of the user or use shows the need, and each subagent's own prompt says what it hands back."
   ],
   "rn": "0.14.2"
 }
