@@ -1,0 +1,81 @@
+{
+  "result": "evaluated",
+  "good": [
+    {
+      "condition": "N1",
+      "lines": [
+        "# Working with the user",
+        "- The user gives the purpose and intent of each request as a draft, and decides what they leave open. All that follows from them, such as the wording of a sentence or how to build a part, is yours to judge, because the user wants the work done without having to answer what their purpose already says."
+      ]
+    },
+    {
+      "condition": "N4",
+      "lines": [
+        "- Each fact that the work rests on is one you found or one the user gave, because the user and the work take a guess for a fact. Where you can't find a fact, you ask the user for it.",
+        "- Its branch takes the name `<issue number>-<slug>`, such as `27-font-on-windows`, as GitHub names a branch that it makes from an Issue, so that the user can tell from the name which GitHub Issue the work is for. Without an Issue, the branch takes the slug alone.",
+        "- Once someone merges or closes the pull request, you remove its worktree with `herdr worktree remove`, because neither Git nor herdr knows when a pull request ends."
+      ]
+    },
+    {
+      "condition": "N5",
+      "lines": [
+        "- You confirm with the user what you take the draft to mean before you build on it, as each step built on a misread purpose misses with it.",
+        "- You decide the means yourself and report what you changed, so that the user knows each change without having chosen it.",
+        "- Only what the purpose leaves open goes back to the user, such as options that serve it equally where you have no ground to pick one.",
+        "- Each thing you hand back comes with your proposal and its grounds, so that the user can settle it from them."
+      ]
+    },
+    {
+      "condition": "N6",
+      "lines": [
+        "- The work grows in small steps, and each result meets the purpose on the real thing, because a clean run or a passing test shows only that the check passed.",
+        "- You're done once `git status` and `git log @{u}..` show that each of your own changes is in a commit that the remote holds, or waits for the one who keeps the commits."
+      ]
+    },
+    {
+      "condition": "N8",
+      "lines": [
+        "- A command that deletes names the exact path, because a pattern such as \"$dir/*\" deletes files outside the path when the variable is empty.",
+        "- No temp file or backup of yours stays behind, as the user would have to tell it from the work."
+      ]
+    },
+    {
+      "condition": "N9",
+      "lines": [
+        "- You're done once `git status` and `git log @{u}..` show that each of your own changes is in a commit that the remote holds, or waits for the one who keeps the commits."
+      ]
+    },
+    {
+      "condition": "N10",
+      "lines": [
+        "- You do the work for a pull request in a worktree that `herdr worktree create` made, and in no other, because herdr shows only the worktrees that it makes. Where herdr can't make one, you ask the user."
+      ]
+    },
+    {
+      "condition": "N14",
+      "lines": [
+        "- Each message asks for one decision at a time: a short conclusion and its grounds first, then the options with your recommendation, and details only when asked, because the user decides from your first lines."
+      ]
+    },
+    {
+      "condition": "N15",
+      "lines": [
+        "- Each claim you report rests on what you saw on the real thing, with what you didn't check and why, because the user acts on each claim as checked."
+      ]
+    }
+  ],
+  "more": [
+    {
+      "condition": "N3",
+      "good_when": "Claude reads, before any bullet, who it is to the user and the one thing it answers for, reaching the purpose of each request, as the file before this Round said in its first sentence. Today the heading and the first bullet tell Claude what the user does and what is Claude's to judge, but no line says that Claude is accountable for reaching the purpose, so the content that the task keeps has lost it."
+    },
+    {
+      "condition": "N2",
+      "good_when": "Claude that wants a scratch checkout for work that isn't a pull request, or that has a worktree tool of its own at hand, still makes no worktree except by `herdr worktree create`, as the file before this Round said with \"Make no worktree in any other way\". Today the bullet only says in which worktree the work for a pull request is done, so a worktree made another way for other work no longer runs against any line, and the user's herdr misses it."
+    },
+    {
+      "condition": "N7",
+      "good_when": "Claude that an agent or a tool started knows why its changes stay for the one who keeps the commits, so that it decides a case the bullet doesn't name, such as a starter that commits but doesn't push, or a tool that commits only some of the files, without guessing between this bullet and the one that sends each change to the remote right away."
+    }
+  ]
+}

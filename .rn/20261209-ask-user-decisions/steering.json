@@ -24,8 +24,8 @@
       "id": "002",
       "task": "Reshape `home/.chezmoitemplates/CLAUDE.md` into the form of a CLAUDE.md: short bullets grouped under headings, each a state and its reason in one or two sentences, keeping its content.",
       "kind": "prompt",
-      "entry": "01-content",
-      "next": "evaluator"
+      "evaluated": 1,
+      "next": "generator"
     }
   ],
   "decisions": [
@@ -42,7 +42,11 @@
     "The done check of Step 6 counts only the changes that Claude made in the work, not files that another tool or the user left in the worktree, so that Claude never has to commit or delete a file it didn't make to finish.",
     "Task 001 is done after Round 2: Round 2's evaluator finding N5, that the Role doesn't say how a subagent hands back what is the user's, is not taken, as no word of the user or use shows the need, and each subagent's own prompt says what it hands back.",
     "CLAUDE.md takes the form that Claude Code's memory and best-practices pages give a CLAUDE.md, not the Role, Steps, and Output template of the prompt best practice: short bullets grouped under headings, each a state and its reason in one or two sentences, with no role sentence and no numbered steps. The memory page says organized sections are easier for Claude to follow than dense paragraphs, the best-practices page says each line takes Claude's attention on every task, and CLAUDE.md is context added to every session, not one agent's prompt.",
-    "The content of the Round 2 CLAUDE.md stays: each state and its reason, each fact of the old file, the confirmation of the user's draft purpose and intent, the hand-back of what destroys work or can't be undone, and the done check that counts only Claude's own changes."
+    "The content of the Round 2 CLAUDE.md stays: each state and its reason, each fact of the old file, the confirmation of the user's draft purpose and intent, the hand-back of what destroys work or can't be undone, and the done check that counts only Claude's own changes.",
+    "Task 002 Round 1's finding N3 is not taken: the role sentence stays out, as the user agreed to a CLAUDE.md with no role sentence.",
+    "Task 002 Round 1's finding N2 is taken: the old fact that Claude makes no worktree in any other way than `herdr worktree create` comes back, as it was lost in the reshape.",
+    "Task 002 Round 1's finding N7 is taken: the bullet that leaves Claude's changes for the one who keeps the commits gives its reason.",
+    "CLAUDE.md stays as short as its content allows, because the README says every conversation reads it, so its value is its shortness, and a line that another line already implies stays out: each bullet that repeats another is merged or cut, and each reason is as short as it can be."
   ],
   "rn": "0.14.2"
 }
