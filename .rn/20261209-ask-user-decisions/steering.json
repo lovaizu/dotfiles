@@ -19,7 +19,13 @@
       }
     ]
   },
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "002",
+      "task": "Reshape `home/.chezmoitemplates/CLAUDE.md` into the form of a CLAUDE.md: short bullets grouped under headings, each a state and its reason in one or two sentences, keeping its content.",
+      "kind": "prompt"
+    }
+  ],
   "decisions": [
     "The user talks in Japanese; the deliverables are written in English, in the Google developer documentation style.",
     "The work resolves GitHub Issue #119 on the branch `119-ask-user-decisions`, and its pull request says `Closes #119`.",
@@ -32,7 +38,9 @@
     "The user sees the rewritten CLAUDE.md once made, and checks in a real session that Claude asks only what is theirs to decide.",
     "The Role keeps the confirmation of the user's draft purpose and intent for every request, because the user asked for it in their own words; Round 1's evaluator finding N5 against it is not taken.",
     "The done check of Step 6 counts only the changes that Claude made in the work, not files that another tool or the user left in the worktree, so that Claude never has to commit or delete a file it didn't make to finish.",
-    "Task 001 is done after Round 2: Round 2's evaluator finding N5, that the Role doesn't say how a subagent hands back what is the user's, is not taken, as no word of the user or use shows the need, and each subagent's own prompt says what it hands back."
+    "Task 001 is done after Round 2: Round 2's evaluator finding N5, that the Role doesn't say how a subagent hands back what is the user's, is not taken, as no word of the user or use shows the need, and each subagent's own prompt says what it hands back.",
+    "CLAUDE.md takes the form that Claude Code's memory and best-practices pages give a CLAUDE.md, not the Role, Steps, and Output template of the prompt best practice: short bullets grouped under headings, each a state and its reason in one or two sentences, with no role sentence and no numbered steps. The memory page says organized sections are easier for Claude to follow than dense paragraphs, the best-practices page says each line takes Claude's attention on every task, and CLAUDE.md is context added to every session, not one agent's prompt.",
+    "The content of the Round 2 CLAUDE.md stays: each state and its reason, each fact of the old file, the confirmation of the user's draft purpose and intent, the hand-back of what destroys work or can't be undone, and the done check that counts only Claude's own changes."
   ],
   "rn": "0.14.2"
 }
