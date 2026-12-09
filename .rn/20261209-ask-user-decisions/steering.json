@@ -1,0 +1,40 @@
+{
+  "ost": {
+    "outcome": "Claude judges from the purpose and intent that CLAUDE.md gives, and asks the user only what is theirs to decide, so that the user isn't asked what their purpose and intent already say.",
+    "opportunities": [
+      {
+        "opportunity": "I want Claude to confirm my purpose and intent, judge from them, and propose, instead of asking me each means, such as the wording of a sentence.",
+        "solutions": [
+          {
+            "solution": "The whole of `home/.chezmoitemplates/CLAUDE.md` says the purpose and intent of each of its points, with its reason, instead of steps and instructions, so that Claude judges from them in each case.",
+            "target": true,
+            "assumptions": [
+              "In a real session, Claude asks the user only what their purpose and intent leave open, and decides the means itself, such as the wording, reporting what it changed.",
+              "Claude confirms the user's draft purpose and intent before it builds on them, and proposes with its grounds what is the user's to decide.",
+              "Each fact that the current CLAUDE.md holds, such as making worktrees with `herdr worktree create` and the branch name shape, still leads Claude to the same behavior."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "001",
+      "task": "Rewrite the whole of `home/.chezmoitemplates/CLAUDE.md` by the prompt best practice, so that each point says its purpose and intent with its reason instead of steps or instructions, keeping each fact it holds.",
+      "kind": "prompt"
+    }
+  ],
+  "decisions": [
+    "The user talks in Japanese; the deliverables are written in English, in the Google developer documentation style.",
+    "The work resolves GitHub Issue #119 on the branch `119-ask-user-decisions`, and its pull request says `Closes #119`.",
+    "The cause of the Issue is line 1 of CLAUDE.md, `makes the decisions`, which reads as every decision; a sentence added to line 8 alone would leave line 1 saying otherwise.",
+    "The whole of CLAUDE.md is rewritten, not only line 1, because the same AI reads every line, and a line written as steps makes it follow the steps instead of judging.",
+    "CLAUDE.md is written in purpose and intent, each state with its reason, not as steps or instructions, after the prompt best practice (N5, N7) and the meta best practice (N5).",
+    "CLAUDE.md conveys that the user's purpose and intent come as a draft, which Claude confirms with the user, then judges from and proposes with its grounds.",
+    "Each fact of the current CLAUDE.md stays, such as `herdr worktree create`, the branch name `<issue number>-<slug>`, and the rules for prose checks.",
+    "The only deliverable is `home/.chezmoitemplates/CLAUDE.md`; the README doesn't change.",
+    "The user sees the rewritten CLAUDE.md once made, and checks in a real session that Claude asks only what is theirs to decide."
+  ],
+  "rn": "0.14.2"
+}
