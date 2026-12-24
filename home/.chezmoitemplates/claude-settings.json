@@ -25,6 +25,18 @@
           }
         ]
       }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/scripts/rm/refuse-prompt.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }
